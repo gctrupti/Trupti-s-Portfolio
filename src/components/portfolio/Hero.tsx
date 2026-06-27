@@ -48,92 +48,89 @@ export function Hero() {
   }, []);
 
   const togglePlay = () => {
-    const v = videoRef.current;
-    const b = bgVideoRef.current;
-    if (!v) return;
-    if (v.paused) {
-  void v.play();
-  void b?.play();
-  setPlaying(true);
-}
-    else { v.pause(); b?.pause(); setPlaying(false); }
-  };
-  const toggleMute = () => {
   const v = videoRef.current;
   const b = bgVideoRef.current;
-
   if (!v) return;
-
-  const newMuted = !v.muted;
-
-  v.muted = newMuted;
-
-  if (b) {
-    b.muted = newMuted;
+  if (v.paused) {
+    void v.play();
+    void b?.play();
+    setPlaying(true);
+  } else {
+    v.pause();
+    b?.pause();
+    setPlaying(false);
   }
-
-  setMuted(newMuted);
 };
 
-  const name = "G C TRUPTI";
+const toggleMute = () => {
+  const v = videoRef.current;
+  if (!v) return;
+  const newMuted = !v.muted;
+  v.muted = newMuted;
+  setMuted(newMuted);
+  // bg video stays muted always — no touch
+};
 
-  return (
-    <section id="home" ref={wrapRef} className="relative min-h-[100svh] w-full overflow-hidden">
-      {/* Blurred background video */}
-      <video
-        ref={bgVideoRef}
-        src={heroVideo}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 h-full w-full scale-125 object-cover opacity-50 blur-3xl"
-        aria-hidden
-      />
-      {/* Cinematic gradient overlays */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_30%,oklch(0.74_0.18_55/0.28),transparent_55%),radial-gradient(ellipse_at_75%_70%,oklch(0.55_0.16_245/0.25),transparent_55%)]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/55 to-background" />
+const name = "G C TRUPTI";
 
-      {/* Particles */}
-     <Particles density={120} />
+return (
+  <section id="home" ref={wrapRef} className="relative min-h-[100svh] w-full overflow-hidden">
+    {/* Blurred background video — always muted, purely decorative */}
+    <video
+      ref={bgVideoRef}
+      src={heroVideo}
+      autoPlay
+      loop
+      muted
+      playsInline
+      className="absolute inset-0 h-full w-full scale-125 object-cover opacity-50 blur-3xl"
+      aria-hidden
+    />
 
-      {/* Content */}
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col items-center justify-center px-6 pt-32 pb-20 text-center">
-        {/* Main video frame */}
-        <div className="group relative mb-10 w-full max-w-2xl">
-          <div className="absolute -inset-6 rounded-[2.2rem] bg-gradient-to-tr from-ember/40 via-transparent to-monitor/40 blur-2xl opacity-70" />
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 shadow-ember">
-            <video
-              ref={videoRef}
-              src={heroVideo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="aspect-video w-full object-cover"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,oklch(0.78_0.18_55/0.18),transparent_40%),radial-gradient(ellipse_at_bottom_right,oklch(0.6_0.16_245/0.15),transparent_45%)]" />
-            <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5" />
+    {/* Cinematic gradient overlays */}
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_30%,oklch(0.74_0.18_55/0.28),transparent_55%),radial-gradient(ellipse_at_75%_70%,oklch(0.55_0.16_245/0.25),transparent_55%)]" />
+    <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/55 to-background" />
 
-            {/* Controls */}
-            <div className="absolute bottom-3 right-3 flex gap-2">
-              <button
-                onClick={togglePlay}
-                aria-label={playing ? "Pause" : "Play"}
-                className="glass-strong flex h-9 w-9 items-center justify-center rounded-full text-foreground transition hover:scale-105"
-              >
-                {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              </button>
-              <button
-                onClick={toggleMute}
-                aria-label={muted ? "Unmute" : "Mute"}
-                className="glass-strong flex h-9 w-9 items-center justify-center rounded-full text-foreground transition hover:scale-105"
-              >
-                {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-              </button>
-            </div>
+    {/* Particles */}
+    <Particles density={120} />
+
+    {/* Content */}
+    <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col items-center justify-center px-6 pt-32 pb-20 text-center">
+      {/* Main video frame */}
+      <div className="group relative mb-10 w-full max-w-2xl">
+        <div className="absolute -inset-6 rounded-[2.2rem] bg-gradient-to-tr from-ember/40 via-transparent to-monitor/40 blur-2xl opacity-70" />
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 shadow-ember">
+          <video
+            ref={videoRef}
+            src={heroVideo}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="aspect-video w-full object-cover"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,oklch(0.78_0.18_55/0.18),transparent_40%),radial-gradient(ellipse_at_bottom_right,oklch(0.6_0.16_245/0.15),transparent_45%)]" />
+          <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5" />
+
+          {/* Controls */}
+          <div className="absolute bottom-3 right-3 flex gap-2">
+            <button
+              onClick={togglePlay}
+              aria-label={playing ? "Pause" : "Play"}
+              className="glass-strong flex h-9 w-9 items-center justify-center rounded-full text-foreground transition hover:scale-105"
+            >
+              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            </button>
+            <button
+              onClick={toggleMute}
+              aria-label={muted ? "Unmute" : "Mute"}
+              className="glass-strong flex h-9 w-9 items-center justify-center rounded-full text-foreground transition hover:scale-105"
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
           </div>
         </div>
+      </div>
 
         <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.25em] text-muted-foreground backdrop-blur">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" /> Available for opportunities
