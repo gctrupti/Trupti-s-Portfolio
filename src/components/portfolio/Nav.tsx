@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-
 const items = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
@@ -62,13 +61,7 @@ export function Nav() {
               <span className="relative">{it.label}</span>
             </button>
           ))}
-          <a
-            href="/gctrupti_resume.pdf"
-            download
-            className="ml-1 rounded-full bg-foreground/10 px-4 py-1.5 text-xs font-medium text-foreground hover:bg-foreground/15"
-          >
-            Resume
-          </a>
+          {/* Resume link removed — now a Google Form request in Hero/About */}
         </div>
       </nav>
 
@@ -98,9 +91,7 @@ export function Nav() {
                 {it.label}
               </button>
             ))}
-            <a href="/gctrupti_resume.pdf" download className="mt-1 block rounded-2xl bg-foreground/10 px-4 py-2 text-sm">
-              Resume
-            </a>
+            {/* Resume link removed — now a Google Form request in Hero/About */}
           </div>
         )}
       </div>
