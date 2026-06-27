@@ -1,0 +1,133 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ember: var(--ember);
+  --color-ember-glow: var(--ember-glow);
+  --color-monitor: var(--monitor);
+  --color-monitor-glow: var(--monitor-glow);
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --radius: 1rem;
+  /* cinematic dark by default */
+  --background: oklch(0.13 0.015 50);
+  --foreground: oklch(0.97 0.012 80);
+  --card: oklch(0.17 0.018 50 / 0.6);
+  --card-foreground: oklch(0.97 0.012 80);
+  --popover: oklch(0.15 0.018 50);
+  --popover-foreground: oklch(0.97 0.012 80);
+  --primary: oklch(0.74 0.18 55);
+  --primary-foreground: oklch(0.15 0.02 50);
+  --secondary: oklch(0.22 0.02 50);
+  --secondary-foreground: oklch(0.97 0.012 80);
+  --muted: oklch(0.22 0.018 50);
+  --muted-foreground: oklch(0.68 0.02 70);
+  --accent: oklch(0.62 0.16 245);
+  --accent-foreground: oklch(0.97 0.012 80);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.97 0.012 80);
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.74 0.18 55);
+
+  --ember: oklch(0.74 0.18 55);
+  --ember-glow: oklch(0.82 0.17 65);
+  --monitor: oklch(0.62 0.16 245);
+  --monitor-glow: oklch(0.7 0.14 230);
+
+  --gradient-ember: linear-gradient(135deg, oklch(0.74 0.18 55), oklch(0.82 0.17 65));
+  --gradient-cinema: radial-gradient(ellipse at 30% 20%, oklch(0.74 0.18 55 / 0.18), transparent 60%),
+                     radial-gradient(ellipse at 80% 70%, oklch(0.62 0.16 245 / 0.15), transparent 55%);
+  --shadow-ember: 0 30px 80px -20px oklch(0.74 0.18 55 / 0.35);
+  --shadow-glass: 0 10px 40px -10px oklch(0 0 0 / 0.6), inset 0 1px 0 oklch(1 0 0 / 0.08);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--ember); color: var(--primary-foreground); }
+}
+
+@utility text-balance { text-wrap: balance; }
+@utility text-pretty { text-wrap: pretty; }
+
+@utility glass {
+  background: oklch(0.15 0.02 50 / 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid oklch(1 0 0 / 0.08);
+}
+
+@utility glass-strong {
+  background: oklch(0.13 0.02 50 / 0.72);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid oklch(1 0 0 / 0.1);
+}
+
+@utility text-gradient-ember {
+  background: var(--gradient-ember);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-ember {
+  box-shadow: 0 0 40px -10px var(--ember), 0 0 80px -30px var(--ember-glow);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-12px) }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0 }
+  100% { background-position: 200% 0 }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8 }
+  100% { transform: scale(1.4); opacity: 0 }
+}
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1 }
+  50% { transform: translateY(8px); opacity: 0.4 }
+}
+
+@utility animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+@utility animate-pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+@utility animate-scroll-bounce { animation: scroll-bounce 1.8s ease-in-out infinite; }
